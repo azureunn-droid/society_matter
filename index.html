@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 사회, 어떤 문제들이 있을까?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1A7A3F; --green-bg: #E8F5EE; --green-mid: #2D8B4E;
+    --blue: #1558A0; --blue-bg: #E6F0FB; --blue-mid: #1B6FAB;
+    --purple: #5535B0; --purple-bg: #EFECFD; --purple-mid: #6B4BC2;
+    --coral: #C04A20; --coral-bg: #FAEEE9; --coral-mid: #D85A30;
+    --red: #962222; --red-bg: #FCEAEA; --red-mid: #B83535;
+    --pink: #8C2D4E; --pink-bg: #FCEAF1; --pink-mid: #B84068;
+    --amber: #7A4508; --amber-bg: #FDF3E3; --amber-mid: #A05C10;
+    --text: #1A1A1A; --text-2: #444; --text-3: #777;
+    --border: #E0E0E0; --bg: #F6F5F0;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: #1A1A2E;
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 40px,
+      rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 80px
+    );
+  }
+  .hero-tag {
+    display: inline-block;
+    background: #FF6B35;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(28px, 6vw, 52px);
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 span { color: #FFD166; }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.8;
+    position: relative;
+  }
+  .hero-dots {
+    display: flex; justify-content: center; gap: 8px; margin-top: 28px;
+    position: relative;
+  }
+  .hero-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+
+  /* NAV */
+  .nav-wrap {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav {
+    display: flex;
+    min-width: max-content;
+    padding: 0 16px;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 16px 18px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-3);
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .nav-btn .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--text); border-bottom-color: currentColor; }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 36px 20px 80px; }
+
+  /* SECTION HEADER */
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 28px 24px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  .section-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: 0.8;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  /* ISSUE CARD */
+  .card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .card-accent { height: 5px; }
+  .card-body { padding: 20px; }
+  .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    opacity: 0.45;
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-2);
+    margin-bottom: 16px;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card-keyword {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .news-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: opacity 0.15s;
+  }
+  .news-link:hover { opacity: 0.75; }
+  .news-link svg {
+    width: 13px; height: 13px; flex-shrink: 0;
+  }
+
+  /* THINK PROMPT */
+  .think-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 24px;
+  }
+  .think-box-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-3);
+    margin-bottom: 10px;
+  }
+  .think-box-q {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-2);
+    font-weight: 500;
+  }
+  .think-box-q span { font-weight: 700; color: var(--text); }
+
+  /* SECTION HIDDEN */
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: var(--text-3);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">정당 창당 프로젝트 준비</div>
+  <h1>우리 사회,<br><span>어떤 문제들</span>이 있을까?</h1>
+  <p>정당을 만들기 전에, 우리 주변에 어떤 문제가 있는지 함께 살펴봐요. 아는 만큼 더 좋은 공약을 만들 수 있어요!</p>
+  <div class="hero-dots">
+    <div class="hero-dot" style="background:#6BCB77"></div>
+    <div class="hero-dot" style="background:#4D9DE0"></div>
+    <div class="hero-dot" style="background:#9B5DE5"></div>
+    <div class="hero-dot" style="background:#FF6B35"></div>
+    <div class="hero-dot" style="background:#E84545"></div>
+    <div class="hero-dot" style="background:#E0529A"></div>
+    <div class="hero-dot" style="background:#F8961E"></div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <nav class="nav" role="tablist">
+    <button class="nav-btn active" onclick="show(0)" role="tab">
+      <span class="dot" style="background:#2D8B4E"></span> 🌍 지구와 환경
+    </button>
+    <button class="nav-btn" onclick="show(1)" role="tab">
+      <span class="dot" style="background:#1B6FAB"></span> 📚 배움과 학교
+    </button>
+    <button class="nav-btn" onclick="show(2)" role="tab">
+      <span class="dot" style="background:#6B4BC2"></span> 💻 디지털과 미래
+    </button>
+    <button class="nav-btn" onclick="show(3)" role="tab">
+      <span class="dot" style="background:#D85A30"></span> ⚖️ 모두를 위한 평등
+    </button>
+    <button class="nav-btn" onclick="show(4)" role="tab">
+      <span class="dot" style="background:#B83535"></span> 🛡️ 안전과 생활
+    </button>
+    <button class="nav-btn" onclick="show(5)" role="tab">
+      <span class="dot" style="background:#B84068"></span> 🎨 문화와 개성
+    </button>
+    <button class="nav-btn" onclick="show(6)" role="tab">
+      <span class="dot" style="background:#A05C10"></span> 💡 기타
+    </button>
+  </nav>
+</div>
+
+<main class="main">
+
+<!-- 0. 지구와 환경 -->
+<section class="section-panel active" id="panel-0">
+  <div class="section-head" style="background:var(--green-bg); color:var(--green)">
+    <div class="section-icon" style="background:var(--green); color:white">🌍</div>
+    <div>
+      <div class="section-title">지구와 환경</div>
+      <div class="section-desc">우리가 살아갈 지구가 점점 뜨거워지고, 더러워지고 있어요. 환경 문제는 나중 이야기가 아닌 지금 우리의 이야기예요.</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-accent" style="background:var(--green-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--green)">ISSUE 01</div>
+        <div class="card-title">기후위기와 폭염 — 더워도 너무 더워요</div>
+        <div class="card-desc">한국의 여름 평균 기온이 해마다 높아지고 있어요. 2024년엔 역대 최고 폭염이 기록됐고, 온열질환으로 다치는 사람도 늘고 있죠. 기후변화는 먼 나라 이야기가 아니에요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--green); border-color:var(--green-mid); background:var(--green-bg)">#기후변화</span>
+          <a class="news-link" style="background:var(--green); color:white" href="https://news.nate.com/view/20250401n13771" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--green-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--green)">ISSUE 02</div>
+        <div class="card-title">플라스틱 쓰레기 — 바다로 가는 일회용품</div>
+        <div class="card-desc">매년 수백만 톤의 플라스틱이 바다로 흘러들어요. 작은 조각이 된 '미세플라스틱'은 물고기 몸속에 들어가고, 결국 우리가 먹는 음식에도 섞이고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--green); border-color:var(--green-mid); background:var(--green-bg)">#플라스틱</span>
+          <a class="news-link" style="background:var(--green); color:white" href="https://www.newspenguin.com/news/articleView.html?idxno=13873" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--green-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--green)">ISSUE 03</div>
+        <div class="card-title">미세먼지 — 마스크 없이 못 나가는 날</div>
+        <div class="card-desc">봄이면 마스크가 일상이 되어버렸어요. 미세먼지와 초미세먼지는 폐와 심장에 나쁜 영향을 줘요. 어린이와 청소년일수록 더 큰 피해를 받을 수 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--green); border-color:var(--green-mid); background:var(--green-bg)">#미세먼지</span>
+          <a class="news-link" style="background:var(--green); color:white" href="https://biz.sbs.co.kr/amp/article/10000859196" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--green-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--green)">ISSUE 04</div>
+        <div class="card-title">멸종 위기 동물 — 사라져가는 생명들</div>
+        <div class="card-desc">서식지 파괴와 기후변화로 많은 동물이 사라지고 있어요. 한국에서도 산양, 반달가슴곰, 수달 같은 동물들이 보호를 받고 있지만 여전히 위기 상태예요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--green); border-color:var(--green-mid); background:var(--green-bg)">#멸종위기</span>
+          <a class="news-link" style="background:var(--green); color:white" href="https://www.hkbs.co.kr/news/articleView.html?idxno=733846" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="think-box">
+    <div class="think-box-label">🤔 생각해볼 질문</div>
+    <div class="think-box-q">환경 문제를 해결하기 위해 <span>정부가 해야 할 일</span>은 무엇이 있을까요? 개인의 노력만으로는 왜 부족할까요?</div>
+  </div>
+</section>
+
+<!-- 1. 배움과 학교 -->
+<section class="section-panel" id="panel-1">
+  <div class="section-head" style="background:var(--blue-bg); color:var(--blue)">
+    <div class="section-icon" style="background:var(--blue); color:white">📚</div>
+    <div>
+      <div class="section-title">배움과 학교</div>
+      <div class="section-desc">학교는 배우고 성장하는 곳이지만, 많은 학생들이 스트레스, 폭력, 불평등 속에서 힘들어하고 있어요.</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-accent" style="background:var(--blue-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--blue)">ISSUE 01</div>
+        <div class="card-title">학교폭력 — 보이는 것과 보이지 않는 것</div>
+        <div class="card-desc">신체 폭력뿐만 아니라 따돌림, 사이버 괴롭힘, 언어폭력도 학교폭력이에요. 많은 피해 학생들이 혼자 괴로워하다가 도움을 받지 못하는 경우가 많아요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--blue); border-color:var(--blue-mid); background:var(--blue-bg)">#학교폭력</span>
+          <a class="news-link" style="background:var(--blue); color:white" href="https://imnews.imbc.com/news/2024/society/article/6620480_36438.html" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--blue-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--blue)">ISSUE 02</div>
+        <div class="card-title">수면 부족 — 잠 못 자는 학생들</div>
+        <div class="card-desc">한국 청소년은 OECD 국가 중 수면 시간이 가장 짧아요. 학원과 숙제로 밤늦게까지 깨어 있으면 성장과 집중력, 정신건강에 큰 영향을 줘요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--blue); border-color:var(--blue-mid); background:var(--blue-bg)">#수면부족</span>
+          <a class="news-link" style="background:var(--blue); color:white" href="https://www.segye.com/newsView/20250924503858" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--blue-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--blue)">ISSUE 03</div>
+        <div class="card-title">교육 불평등 — 똑같지 않은 출발선</div>
+        <div class="card-desc">어떤 집에서 태어나느냐에 따라 받을 수 있는 교육의 질이 달라져요. 사교육 비용 격차가 커지면서 '개천에서 용 난다'는 말이 점점 옛말이 되고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--blue); border-color:var(--blue-mid); background:var(--blue-bg)">#교육불평등</span>
+          <a class="news-link" style="background:var(--blue); color:white" href="https://www.gggongik.or.kr/m/page/archive/archiveinfo_detail.html?board_idx=9025" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--blue-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--blue)">ISSUE 04</div>
+        <div class="card-title">청소년 정신건강 — 마음이 아파요</div>
+        <div class="card-desc">학업 스트레스, 대인관계 어려움 등으로 우울함을 느끼는 청소년이 크게 늘었어요. 하지만 도움을 받을 곳이 부족하고, 정신건강에 대한 편견도 여전히 남아 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--blue); border-color:var(--blue-mid); background:var(--blue-bg)">#청소년정신건강</span>
+          <a class="news-link" style="background:var(--blue); color:white" href="https://www.hangyo.com/news/article.html?no=105827" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="think-box">
+    <div class="think-box-label">🤔 생각해볼 질문</div>
+    <div class="think-box-q">학교가 <span>성적만이 아닌</span> 학생의 행복을 위해 바꿀 수 있는 것들에는 어떤 것이 있을까요?</div>
+  </div>
+</section>
+
+<!-- 2. 디지털과 미래 -->
+<section class="section-panel" id="panel-2">
+  <div class="section-head" style="background:var(--purple-bg); color:var(--purple)">
+    <div class="section-icon" style="background:var(--purple); color:white">💻</div>
+    <div>
+      <div class="section-title">디지털과 미래</div>
+      <div class="section-desc">AI, 스마트폰, 인터넷… 기술이 빠르게 발전하면서 새로운 기회와 함께 새로운 문제들도 생겨나고 있어요.</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--purple)">ISSUE 01</div>
+        <div class="card-title">AI와 일자리 — 로봇이 내 직업을 뺏을까?</div>
+        <div class="card-desc">인공지능이 발전하면서 많은 직업들이 사라질 수 있다는 우려가 커지고 있어요. 반면 새로운 직업이 생기기도 해요. 우리는 어떻게 준비해야 할까요?</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--purple); border-color:var(--purple-mid); background:var(--purple-bg)">#AI일자리</span>
+          <a class="news-link" style="background:var(--purple); color:white" href="https://www.khan.co.kr/article/202604230600021" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--purple)">ISSUE 02</div>
+        <div class="card-title">딥페이크와 가짜뉴스 — 믿을 수 없는 세상</div>
+        <div class="card-desc">AI로 만든 가짜 영상(딥페이크)과 거짓 정보가 SNS에 빠르게 퍼지고 있어요. 진짜와 가짜를 구분하기 어려워지면서 사회적 혼란과 피해가 커지고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--purple); border-color:var(--purple-mid); background:var(--purple-bg)">#딥페이크</span>
+          <a class="news-link" style="background:var(--purple); color:white" href="https://www.hankookilbo.com/News/Read/A2025010509480001100" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--purple)">ISSUE 03</div>
+        <div class="card-title">스마트폰 과의존 — 손에서 못 내려놓는 폰</div>
+        <div class="card-desc">청소년의 스마트폰 사용 시간이 늘면서 수면 부족, 집중력 저하, 대면 소통 감소가 일어나고 있어요. '폰 중독'이 심각한 사회 문제로 떠오르고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--purple); border-color:var(--purple-mid); background:var(--purple-bg)">#스마트폰중독</span>
+          <a class="news-link" style="background:var(--purple); color:white" href="https://sgsg.hankyung.com/article/2024031524511" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--purple-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--purple)">ISSUE 04</div>
+        <div class="card-title">개인정보 침해 — 내 정보가 새고 있어요</div>
+        <div class="card-desc">앱을 사용하거나 회원가입을 할 때 우리의 개인정보가 수집돼요. 이 정보가 유출되거나 무단으로 사용되는 사건이 계속 일어나고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--purple); border-color:var(--purple-mid); background:var(--purple-bg)">#개인정보</span>
+          <a class="news-link" style="background:var(--purple); color:white" href="https://newstapa.org/article/74aqg" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="think-box">
+    <div class="think-box-label">🤔 생각해볼 질문</div>
+    <div class="think-box-q">기술의 발전이 가져오는 <span>좋은 점과 나쁜 점</span>이 공존할 때, 정치와 법은 어떤 역할을 해야 할까요?</div>
+  </div>
+</section>
+
+<!-- 3. 모두를 위한 평등 -->
+<section class="section-panel" id="panel-3">
+  <div class="section-head" style="background:var(--coral-bg); color:var(--coral)">
+    <div class="section-icon" style="background:var(--coral); color:white">⚖️</div>
+    <div>
+      <div class="section-title">모두를 위한 평등</div>
+      <div class="section-desc">성별, 장애, 출신, 나이… 어떤 이유로도 차별받지 않아야 해요. 하지만 우리 사회엔 아직 불평등한 부분들이 많이 남아 있어요.</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-accent" style="background:var(--coral-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--coral)">ISSUE 01</div>
+        <div class="card-title">성별 임금 격차 — 같은 일, 다른 월급</div>
+        <div class="card-desc">한국은 OECD 국가 중 남녀 임금 격차가 가장 큰 나라 중 하나예요. 같은 일을 해도 성별에 따라 급여가 다른 경우가 여전히 존재해요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--coral); border-color:var(--coral-mid); background:var(--coral-bg)">#성별격차</span>
+          <a class="news-link" style="background:var(--coral); color:white" href="https://www.khan.co.kr/article/202509051031011" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--coral-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--coral)">ISSUE 02</div>
+        <div class="card-title">장애인 접근성 — 모두를 위한 공간</div>
+        <div class="card-desc">휠체어 사용자가 지하철을 타기 위해 한참을 돌아가야 하거나, 엘리베이터가 없어 오르지 못하는 건물들이 아직 많아요. 장애인의 이동권은 여전히 과제예요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--coral); border-color:var(--coral-mid); background:var(--coral-bg)">#장애인접근성</span>
+          <a class="news-link" style="background:var(--coral); color:white" href="https://www.weeklyseoul.net/news/articleView.html?idxno=84188" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--coral-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--coral)">ISSUE 03</div>
+        <div class="card-title">다문화 가정 — 다름이 차별이 되면 안 돼요</div>
+        <div class="card-desc">한국에 사는 외국 출신 주민과 다문화 가정 자녀가 빠르게 늘고 있어요. 하지만 언어 장벽, 문화 차이로 인한 어려움과 차별이 여전히 존재해요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--coral); border-color:var(--coral-mid); background:var(--coral-bg)">#다문화</span>
+          <a class="news-link" style="background:var(--coral); color:white" href="https://search.naver.com/search.naver?where=news&query=다문화가정+차별+이주민&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--coral-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--coral)">ISSUE 04</div>
+        <div class="card-title">지역 불균형 — 서울만 사람이 몰려요</div>
+        <div class="card-desc">좋은 학교, 병원, 일자리가 서울과 수도권에 집중되어 있어요. 지방에 사는 사람들은 같은 세금을 내고도 더 적은 서비스를 받는 경우가 많아요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--coral); border-color:var(--coral-mid); background:var(--coral-bg)">#지역불균형</span>
+          <a class="news-link" style="background:var(--coral); color:white" href="https://search.naver.com/search.naver?where=news&query=지방소멸+수도권+불균형&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="think-box">
+    <div class="think-box-label">🤔 생각해볼 질문</div>
+    <div class="think-box-q">'평등'이란 <span>모두에게 똑같이 주는 것</span>일까요, 아니면 <span>필요한 만큼 다르게 주는 것</span>일까요?</div>
+  </div>
+</section>
+
+<!-- 4. 안전과 생활 -->
+<section class="section-panel" id="panel-4">
+  <div class="section-head" style="background:var(--red-bg); color:var(--red)">
+    <div class="section-icon" style="background:var(--red); color:white">🛡️</div>
+    <div>
+      <div class="section-title">안전과 생활</div>
+      <div class="section-desc">우리의 일상 속에는 생각보다 많은 위험이 숨어 있어요. 안전한 사회를 만들기 위해 어떤 노력이 필요할까요?</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-accent" style="background:var(--red-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--red)">ISSUE 01</div>
+        <div class="card-title">청소년 교통사고 — 위험한 통학길</div>
+        <div class="card-desc">킥보드, 자전거, 도로 횡단 사고 등 청소년 교통사고가 꾸준히 발생하고 있어요. 스쿨존(어린이 보호구역) 안에서도 사고가 일어나 사회적 문제가 되고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--red); border-color:var(--red-mid); background:var(--red-bg)">#교통안전</span>
+          <a class="news-link" style="background:var(--red); color:white" href="https://www.insight.co.kr/news/552567" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--red-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--red)">ISSUE 02</div>
+        <div class="card-title">먹거리 안전 — 내가 먹는 게 안전할까요?</div>
+        <div class="card-desc">학교 급식 위생 문제, 불량 식품, 농약 잔류 등 먹거리 안전에 대한 걱정이 커요. 음식에 들어간 성분과 출처가 불분명한 경우도 많아요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--red); border-color:var(--red-mid); background:var(--red-bg)">#식품안전</span>
+          <a class="news-link" style="background:var(--red); color:white" href="https://search.naver.com/search.naver?where=news&query=학교급식+식품안전+위생&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--red-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--red)">ISSUE 03</div>
+        <div class="card-title">자연재해 — 홍수, 산불, 지진</div>
+        <div class="card-desc">기후변화로 홍수, 태풍, 산불이 더 자주, 더 강하게 발생하고 있어요. 한반도도 지진 안전지대가 아니에요. 재해 대비 시스템이 충분한지 돌아볼 필요가 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--red); border-color:var(--red-mid); background:var(--red-bg)">#자연재해</span>
+          <a class="news-link" style="background:var(--red); color:white" href="https://www.news1.kr/society/environment/5637827" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--red-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--red)">ISSUE 04</div>
+        <div class="card-title">온라인 사기와 범죄 — 디지털 속 위험</div>
+        <div class="card-desc">메신저 피싱, SNS 사기, 불법 촬영 등 온라인에서 일어나는 범죄가 증가하고 있어요. 청소년을 노린 사이버 범죄도 점점 늘고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--red); border-color:var(--red-mid); background:var(--red-bg)">#사이버범죄</span>
+          <a class="news-link" style="background:var(--red); color:white" href="https://newstapa.org/article/74aqg" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="think-box">
+    <div class="think-box-label">🤔 생각해볼 질문</div>
+    <div class="think-box-q">사고가 발생하면 <span>'개인의 부주의'</span>라고 할 수 있을까요? 사회와 국가는 어떤 책임이 있을까요?</div>
+  </div>
+</section>
+
+<!-- 5. 문화와 개성 -->
+<section class="section-panel" id="panel-5">
+  <div class="section-head" style="background:var(--pink-bg); color:var(--pink)">
+    <div class="section-icon" style="background:var(--pink); color:white">🎨</div>
+    <div>
+      <div class="section-title">문화와 개성</div>
+      <div class="section-desc">우리는 저마다 다르게 생겼고, 다르게 생각해요. 그 다양성이 존중받는 사회를 만들기 위해 어떤 것들이 바뀌어야 할까요?</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-accent" style="background:var(--pink-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--pink)">ISSUE 01</div>
+        <div class="card-title">외모 지상주의 — 외모로 사람을 평가해요?</div>
+        <div class="card-desc">SNS와 미디어에서 '완벽한 외모'에 대한 기준을 끊임없이 보여줘요. 외모 때문에 자존감이 낮아지거나 다이어트, 성형에 집착하는 청소년이 늘고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--pink); border-color:var(--pink-mid); background:var(--pink-bg)">#외모지상주의</span>
+          <a class="news-link" style="background:var(--pink); color:white" href="https://search.naver.com/search.naver?where=news&query=청소년+외모지상주의+다이어트&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--pink-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--pink)">ISSUE 02</div>
+        <div class="card-title">청소년 놀이공간 — 갈 곳이 없어요</div>
+        <div class="card-desc">도시에는 쇼핑몰과 카페는 많지만, 청소년이 돈 없이 자유롭게 쉬고 놀 수 있는 공간이 매우 부족해요. 청소년 전용 문화시설이 필요하다는 목소리가 높아요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--pink); border-color:var(--pink-mid); background:var(--pink-bg)">#청소년공간</span>
+          <a class="news-link" style="background:var(--pink); color:white" href="https://search.naver.com/search.naver?where=news&query=청소년+문화공간+쉼터&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--pink-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--pink)">ISSUE 03</div>
+        <div class="card-title">청소년 참정권 — 우리 목소리를 들어줘요</div>
+        <div class="card-desc">18세에 선거권이 생기지만, 많은 청소년은 자신의 삶에 영향을 미치는 결정 과정에서 배제돼 있어요. 청소년도 사회의 구성원으로서 목소리를 낼 기회가 필요해요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--pink); border-color:var(--pink-mid); background:var(--pink-bg)">#청소년참정권</span>
+          <a class="news-link" style="background:var(--pink); color:white" href="https://search.naver.com/search.naver?where=news&query=청소년+참정권+18세+선거권&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--pink-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--pink)">ISSUE 04</div>
+        <div class="card-title">획일적인 문화 — 다양성이 사라지고 있어요</div>
+        <div class="card-desc">모두가 비슷한 음악, 옷, 유행을 따르도록 압박받는 분위기가 있어요. 남과 다른 개성과 취향을 가진 사람이 이상하게 취급받는 경우도 많아요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--pink); border-color:var(--pink-mid); background:var(--pink-bg)">#문화다양성</span>
+          <a class="news-link" style="background:var(--pink); color:white" href="https://search.naver.com/search.naver?where=news&query=청소년+다양성+획일화+문화&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="think-box">
+    <div class="think-box-label">🤔 생각해볼 질문</div>
+    <div class="think-box-q">청소년의 <span>문화적 권리</span>를 보장하기 위해 사회와 학교가 할 수 있는 일은 무엇일까요?</div>
+  </div>
+</section>
+
+<!-- 6. 기타 -->
+<section class="section-panel" id="panel-6">
+  <div class="section-head" style="background:var(--amber-bg); color:var(--amber)">
+    <div class="section-icon" style="background:var(--amber); color:white">💡</div>
+    <div>
+      <div class="section-title">기타</div>
+      <div class="section-desc">앞의 영역 말고도, 우리 사회에는 다양한 문제들이 있어요. 어떤 문제가 당신의 마음에 걸리나요?</div>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-accent" style="background:var(--amber-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--amber)">ISSUE 01</div>
+        <div class="card-title">저출생 — 아이가 줄어드는 한국</div>
+        <div class="card-desc">한국의 출생률은 세계 최저 수준이에요. 아이를 낳고 키우기 어려운 환경 때문에 젊은 사람들이 결혼과 출산을 포기하고 있어요. 이 문제는 20~30년 후 우리 세대에도 영향을 줘요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--amber); border-color:var(--amber-mid); background:var(--amber-bg)">#저출생</span>
+          <a class="news-link" style="background:var(--amber); color:white" href="https://www.sisain.co.kr/news/articleView.html?idxno=51890" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--amber-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--amber)">ISSUE 02</div>
+        <div class="card-title">동물 복지 — 동물도 행복할 권리가 있어요</div>
+        <div class="card-desc">반려동물 유기, 공장식 축산, 동물 학대 문제가 사회 문제로 부각되고 있어요. 동물도 고통을 느끼는 존재로서 보호받아야 한다는 인식이 높아지고 있어요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--amber); border-color:var(--amber-mid); background:var(--amber-bg)">#동물복지</span>
+          <a class="news-link" style="background:var(--amber); color:white" href="https://search.naver.com/search.naver?where=news&query=유기동물+동물학대+동물복지&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--amber-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--amber)">ISSUE 03</div>
+        <div class="card-title">주거 문제 — 집값이 너무 비싸요</div>
+        <div class="card-desc">수도권의 집값과 전월세 가격이 너무 올라 많은 청년들이 집을 구하기 어려워하고 있어요. 주거 불안은 결혼과 출산 포기로도 이어져요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--amber); border-color:var(--amber-mid); background:var(--amber-bg)">#주거문제</span>
+          <a class="news-link" style="background:var(--amber); color:white" href="https://search.naver.com/search.naver?where=news&query=청년+전세+주거문제&sort=1" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--amber-mid)"></div>
+      <div class="card-body">
+        <div class="card-num" style="color:var(--amber)">ISSUE 04</div>
+        <div class="card-title">노인 빈곤 — 어르신들의 어려운 노후</div>
+        <div class="card-desc">한국의 노인 빈곤율은 OECD 최고 수준이에요. 열심히 일하고도 노후에 경제적으로 어려움을 겪는 어르신들이 많아요. 세대를 넘어 함께 해결해야 할 문제예요.</div>
+        <div class="card-footer">
+          <span class="card-keyword" style="color:var(--amber); border-color:var(--amber-mid); background:var(--amber-bg)">#노인빈곤</span>
+          <a class="news-link" style="background:var(--amber); color:white" href="https://bravo.etoday.co.kr/view/atc_view/16074" target="_blank">
+            기사 읽기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="think-box">
+    <div class="think-box-label">🤔 생각해볼 질문</div>
+    <div class="think-box-q">위에 소개된 문제들 말고, <span>내가 직접 경험하거나 주변에서 본</span> 사회 문제는 무엇이 있나요?</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  각 카드의 '기사 읽기' 버튼은 관련 실제 기사로 연결됩니다. &nbsp;|&nbsp; 정당 창당 프로젝트 준비 자료
+</footer>
+
+<script>
+  const btns = document.querySelectorAll('.nav-btn');
+  const panels = document.querySelectorAll('.section-panel');
+
+  function show(idx) {
+    btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
